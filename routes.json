@@ -1,0 +1,1924 @@
+[
+  {
+    "id": "TAB-HOME",
+    "route": "/home",
+    "parent": null,
+    "controls": [
+      "Open department",
+      "Search",
+      "Switch project"
+    ],
+    "acceptance": "Tab opens its own landing and restores last valid context."
+  },
+  {
+    "id": "TAB-CREATE",
+    "route": "/create",
+    "parent": null,
+    "controls": [
+      "Open department",
+      "Search",
+      "Switch project"
+    ],
+    "acceptance": "Tab opens its own landing and restores last valid context."
+  },
+  {
+    "id": "TAB-CAMPAIGNS",
+    "route": "/campaigns",
+    "parent": null,
+    "controls": [
+      "Open department",
+      "Search",
+      "Switch project"
+    ],
+    "acceptance": "Tab opens its own landing and restores last valid context."
+  },
+  {
+    "id": "TAB-LIBRARY",
+    "route": "/library",
+    "parent": null,
+    "controls": [
+      "Open department",
+      "Search",
+      "Switch project"
+    ],
+    "acceptance": "Tab opens its own landing and restores last valid context."
+  },
+  {
+    "id": "TAB-GROWTH",
+    "route": "/growth",
+    "parent": null,
+    "controls": [
+      "Open department",
+      "Search",
+      "Switch project"
+    ],
+    "acceptance": "Tab opens its own landing and restores last valid context."
+  },
+  {
+    "id": "D01",
+    "route": "/create/commercial-studio",
+    "parent": "TAB-CREATE",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D01F01",
+    "name": "brief",
+    "route": "/create/commercial-studio/brief",
+    "parent": "D01",
+    "inputs": "brand, objective, audience, duration, budget",
+    "controls": [
+      "Save brief",
+      "validate",
+      "continue"
+    ],
+    "acceptance": "Missing objective blocks continuation",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F02",
+    "name": "concepts",
+    "route": "/create/commercial-studio/concepts",
+    "parent": "D01",
+    "inputs": "brief, style, references",
+    "controls": [
+      "Generate concepts",
+      "compare",
+      "select"
+    ],
+    "acceptance": "Selected concept persists and feeds script",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F03",
+    "name": "script",
+    "route": "/create/commercial-studio/script",
+    "parent": "D01",
+    "inputs": "concept, hook, narration, CTA",
+    "controls": [
+      "Generate",
+      "edit",
+      "approve"
+    ],
+    "acceptance": "Approved script version is retained",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F04",
+    "name": "casting",
+    "route": "/create/commercial-studio/casting",
+    "parent": "D01",
+    "inputs": "actor references, voice, consent",
+    "controls": [
+      "Preview",
+      "select",
+      "verify rights"
+    ],
+    "acceptance": "Unverified cloned voice cannot be used",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F05",
+    "name": "storyboard",
+    "route": "/create/commercial-studio/storyboard",
+    "parent": "D01",
+    "inputs": "script, scene durations, references",
+    "controls": [
+      "Add",
+      "reorder",
+      "edit",
+      "approve shots"
+    ],
+    "acceptance": "Scene durations sum to target or warning appears",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F06",
+    "name": "scene generation",
+    "route": "/create/commercial-studio/scene-generation",
+    "parent": "D01",
+    "inputs": "scene, provider, estimate",
+    "controls": [
+      "Estimate",
+      "authorize",
+      "generate",
+      "cancel",
+      "retry"
+    ],
+    "acceptance": "Retry cannot charge without authorization; clip attaches to correct scene",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F07",
+    "name": "camera controls",
+    "route": "/create/commercial-studio/camera-controls",
+    "parent": "D01",
+    "inputs": "shot, framing, motion",
+    "controls": [
+      "Choose framing",
+      "set motion",
+      "preview request"
+    ],
+    "acceptance": "Unsupported provider controls are disabled",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F08",
+    "name": "continuity",
+    "route": "/create/commercial-studio/continuity",
+    "parent": "D01",
+    "inputs": "reference assets, scene versions",
+    "controls": [
+      "Compare",
+      "flag",
+      "lock references"
+    ],
+    "acceptance": "Locked references travel with subsequent requests",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F09",
+    "name": "timeline",
+    "route": "/create/commercial-studio/timeline",
+    "parent": "D01",
+    "inputs": "authorized clips, tracks, playhead",
+    "controls": [
+      "Play",
+      "pause",
+      "seek",
+      "trim",
+      "split",
+      "reorder",
+      "undo"
+    ],
+    "acceptance": "Edits preserve originals and persist after reload",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F10",
+    "name": "audio mixer",
+    "route": "/create/commercial-studio/audio-mixer",
+    "parent": "D01",
+    "inputs": "voice, music, effects, levels",
+    "controls": [
+      "Import",
+      "preview",
+      "mute",
+      "adjust gain",
+      "fade"
+    ],
+    "acceptance": "Mix preview reflects gain and mute",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F11",
+    "name": "captions",
+    "route": "/create/commercial-studio/captions",
+    "parent": "D01",
+    "inputs": "transcript, timecodes, style",
+    "controls": [
+      "Generate",
+      "edit",
+      "retime",
+      "toggle"
+    ],
+    "acceptance": "Caption intervals valid and export matches approved text",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F12",
+    "name": "scene repair",
+    "route": "/create/commercial-studio/scene-repair",
+    "parent": "D01",
+    "inputs": "failed scene, replacement brief",
+    "controls": [
+      "Duplicate",
+      "estimate",
+      "regenerate",
+      "replace"
+    ],
+    "acceptance": "Only selected scene changes; previous version recoverable",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F13",
+    "name": "quality inspection",
+    "route": "/create/commercial-studio/quality-inspection",
+    "parent": "D01",
+    "inputs": "render draft, claims, licenses",
+    "controls": [
+      "Run checks",
+      "review flags",
+      "resolve",
+      "approve"
+    ],
+    "acceptance": "Blocking flags prevent final approval",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F14",
+    "name": "rendering",
+    "route": "/create/commercial-studio/rendering",
+    "parent": "D01",
+    "inputs": "approved timeline, resolution, aspect",
+    "controls": [
+      "Estimate",
+      "render",
+      "cancel",
+      "retry"
+    ],
+    "acceptance": "Successful job returns playable file with requested dimensions",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D01F15",
+    "name": "export",
+    "route": "/create/commercial-studio/export",
+    "parent": "D01",
+    "inputs": "render, format, platform",
+    "controls": [
+      "Preview",
+      "download",
+      "repurpose"
+    ],
+    "acceptance": "Export file opens and source version is recorded",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "video master and variants"
+  },
+  {
+    "id": "D02",
+    "route": "/create/photography-studio",
+    "parent": "TAB-CREATE",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D02F01",
+    "name": "image generator",
+    "route": "/create/photography-studio/image-generator",
+    "parent": "D02",
+    "inputs": "prompt, references, aspect",
+    "controls": [
+      "Estimate",
+      "generate",
+      "select",
+      "save"
+    ],
+    "acceptance": "Generated image is downloadable and linked to brand",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F02",
+    "name": "product photography",
+    "route": "/create/photography-studio/product-photography",
+    "parent": "D02",
+    "inputs": "product photos, lighting, backdrop",
+    "controls": [
+      "Choose setup",
+      "generate",
+      "compare"
+    ],
+    "acceptance": "Original product reference retained",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F03",
+    "name": "app mockups",
+    "route": "/create/photography-studio/app-mockups",
+    "parent": "D02",
+    "inputs": "actual screenshots, device frame",
+    "controls": [
+      "Import",
+      "fit",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Screenshot pixels not regenerated",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F04",
+    "name": "background editor",
+    "route": "/create/photography-studio/background-editor",
+    "parent": "D02",
+    "inputs": "image, mask, backdrop",
+    "controls": [
+      "Mask",
+      "replace",
+      "undo"
+    ],
+    "acceptance": "Unmasked region retained or changes flagged",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F05",
+    "name": "retouching",
+    "route": "/create/photography-studio/retouching",
+    "parent": "D02",
+    "inputs": "image, correction settings",
+    "controls": [
+      "Adjust",
+      "compare",
+      "reset",
+      "save"
+    ],
+    "acceptance": "Original remains recoverable",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F06",
+    "name": "composition",
+    "route": "/create/photography-studio/composition",
+    "parent": "D02",
+    "inputs": "image layers, crop, alignment",
+    "controls": [
+      "Move",
+      "resize",
+      "crop",
+      "export"
+    ],
+    "acceptance": "Output matches preview dimensions",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F07",
+    "name": "variations",
+    "route": "/create/photography-studio/variations",
+    "parent": "D02",
+    "inputs": "source image, variation brief",
+    "controls": [
+      "Generate",
+      "compare",
+      "favorite"
+    ],
+    "acceptance": "Variants link to source",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D02F08",
+    "name": "batch generation",
+    "route": "/create/photography-studio/batch-generation",
+    "parent": "D02",
+    "inputs": "prompts, quantity, budget",
+    "controls": [
+      "Estimate batch",
+      "approve",
+      "cancel"
+    ],
+    "acceptance": "Partial results preserved and spend capped",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "images"
+  },
+  {
+    "id": "D03",
+    "route": "/create/advertising-agency",
+    "parent": "TAB-CREATE",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D03F01",
+    "name": "concepts",
+    "route": "/create/advertising-agency/concepts",
+    "parent": "D03",
+    "inputs": "offer, audience, objective",
+    "controls": [
+      "Generate",
+      "compare",
+      "select"
+    ],
+    "acceptance": "Concept references approved offer",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F02",
+    "name": "graphic ads",
+    "route": "/create/advertising-agency/graphic-ads",
+    "parent": "D03",
+    "inputs": "copy, image, layout",
+    "controls": [
+      "Edit",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Text stays within canvas",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F03",
+    "name": "banners",
+    "route": "/create/advertising-agency/banners",
+    "parent": "D03",
+    "inputs": "size, headline, assets",
+    "controls": [
+      "Resize",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Output dimensions match selected size",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F04",
+    "name": "carousels",
+    "route": "/create/advertising-agency/carousels",
+    "parent": "D03",
+    "inputs": "cards, copy, order",
+    "controls": [
+      "Add",
+      "reorder",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Export order matches editor",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F05",
+    "name": "posters",
+    "route": "/create/advertising-agency/posters",
+    "parent": "D03",
+    "inputs": "poster size, assets, copy",
+    "controls": [
+      "Compose",
+      "preview",
+      "export"
+    ],
+    "acceptance": "No clipped required text",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F06",
+    "name": "email ads",
+    "route": "/create/advertising-agency/email-ads",
+    "parent": "D03",
+    "inputs": "subject, body, CTA",
+    "controls": [
+      "Draft",
+      "edit",
+      "copy",
+      "export"
+    ],
+    "acceptance": "No sending without separate authorization",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F07",
+    "name": "sales copy",
+    "route": "/create/advertising-agency/sales-copy",
+    "parent": "D03",
+    "inputs": "benefits, claims, tone",
+    "controls": [
+      "Generate",
+      "edit",
+      "approve"
+    ],
+    "acceptance": "Unsupported claims flagged",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D03F08",
+    "name": "variations",
+    "route": "/create/advertising-agency/variations",
+    "parent": "D03",
+    "inputs": "source ad, variant axis",
+    "controls": [
+      "Generate",
+      "compare",
+      "save"
+    ],
+    "acceptance": "Original unchanged and variants labeled",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "ad assets and copy"
+  },
+  {
+    "id": "D04",
+    "route": "/create/social-media-studio",
+    "parent": "TAB-CREATE",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D04F01",
+    "name": "Instagram",
+    "route": "/create/social-media-studio/instagram",
+    "parent": "D04",
+    "inputs": "media, caption, format",
+    "controls": [
+      "Compose",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Instagram package includes media and copy",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F02",
+    "name": "Facebook",
+    "route": "/create/social-media-studio/facebook",
+    "parent": "D04",
+    "inputs": "media, caption, link",
+    "controls": [
+      "Compose",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Facebook package preserves destination link",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F03",
+    "name": "TikTok",
+    "route": "/create/social-media-studio/tiktok",
+    "parent": "D04",
+    "inputs": "video, hook, disclosure",
+    "controls": [
+      "Trim",
+      "caption",
+      "export"
+    ],
+    "acceptance": "TikTok export includes disclosure reminder",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F04",
+    "name": "YouTube",
+    "route": "/create/social-media-studio/youtube",
+    "parent": "D04",
+    "inputs": "video, title, description",
+    "controls": [
+      "Compose",
+      "preview",
+      "export"
+    ],
+    "acceptance": "YouTube package contains selected video and metadata",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F05",
+    "name": "Threads",
+    "route": "/create/social-media-studio/threads",
+    "parent": "D04",
+    "inputs": "text, media",
+    "controls": [
+      "Compose",
+      "preview",
+      "copy"
+    ],
+    "acceptance": "Threads draft preserved",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F06",
+    "name": "LinkedIn",
+    "route": "/create/social-media-studio/linkedin",
+    "parent": "D04",
+    "inputs": "text, media, audience",
+    "controls": [
+      "Compose",
+      "preview",
+      "copy"
+    ],
+    "acceptance": "LinkedIn draft preserved",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F07",
+    "name": "captions",
+    "route": "/create/social-media-studio/captions",
+    "parent": "D04",
+    "inputs": "brand, tone, media",
+    "controls": [
+      "Generate",
+      "edit",
+      "copy"
+    ],
+    "acceptance": "Caption references selected asset",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F08",
+    "name": "keywords",
+    "route": "/create/social-media-studio/keywords",
+    "parent": "D04",
+    "inputs": "subject, platform",
+    "controls": [
+      "Suggest",
+      "edit",
+      "save"
+    ],
+    "acceptance": "Keywords marked suggestions unless sourced",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D04F09",
+    "name": "short video repurposing",
+    "route": "/create/social-media-studio/short-video-repurposing",
+    "parent": "D04",
+    "inputs": "master video, duration, crop",
+    "controls": [
+      "Select segment",
+      "reframe",
+      "export"
+    ],
+    "acceptance": "Short clip duration and crop match selection",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "platform content"
+  },
+  {
+    "id": "D05",
+    "route": "/create/pinterest-studio",
+    "parent": "TAB-CREATE",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D05F01",
+    "name": "pin designer",
+    "route": "/create/pinterest-studio/pin-designer",
+    "parent": "D05",
+    "inputs": "image, layout, destination",
+    "controls": [
+      "Compose",
+      "preview",
+      "export"
+    ],
+    "acceptance": "Pin image matches chosen dimensions",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D05F02",
+    "name": "titles",
+    "route": "/create/pinterest-studio/titles",
+    "parent": "D05",
+    "inputs": "product, keyword",
+    "controls": [
+      "Generate",
+      "edit",
+      "copy"
+    ],
+    "acceptance": "Title stored with pin",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D05F03",
+    "name": "descriptions",
+    "route": "/create/pinterest-studio/descriptions",
+    "parent": "D05",
+    "inputs": "title, benefits, keywords",
+    "controls": [
+      "Generate",
+      "edit",
+      "copy"
+    ],
+    "acceptance": "Description stored with pin",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D05F04",
+    "name": "keywords",
+    "route": "/create/pinterest-studio/keywords",
+    "parent": "D05",
+    "inputs": "subject, authorized sources",
+    "controls": [
+      "Suggest",
+      "review",
+      "save"
+    ],
+    "acceptance": "Unverified volume not presented as measured",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D05F05",
+    "name": "boards",
+    "route": "/create/pinterest-studio/boards",
+    "parent": "D05",
+    "inputs": "board name, topic, pins",
+    "controls": [
+      "Create",
+      "assign",
+      "reorder"
+    ],
+    "acceptance": "Local board membership persists",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D05F06",
+    "name": "links",
+    "route": "/create/pinterest-studio/links",
+    "parent": "D05",
+    "inputs": "URL, tracking parameters",
+    "controls": [
+      "Validate",
+      "preview",
+      "save"
+    ],
+    "acceptance": "Invalid URL blocked",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D05F07",
+    "name": "batch pins",
+    "route": "/create/pinterest-studio/batch-pins",
+    "parent": "D05",
+    "inputs": "product, count, budget",
+    "controls": [
+      "Estimate",
+      "approve",
+      "generate"
+    ],
+    "acceptance": "Each pin has image and metadata",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "pin packages"
+  },
+  {
+    "id": "D06",
+    "route": "/create/publishing-house",
+    "parent": "TAB-CREATE",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D06F01",
+    "name": "articles",
+    "route": "/create/publishing-house/articles",
+    "parent": "D06",
+    "inputs": "topic, outline, sources",
+    "controls": [
+      "Draft",
+      "edit",
+      "cite",
+      "export"
+    ],
+    "acceptance": "Claims without sources flagged",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F02",
+    "name": "blogs",
+    "route": "/create/publishing-house/blogs",
+    "parent": "D06",
+    "inputs": "keyword, outline, sources",
+    "controls": [
+      "Draft",
+      "edit",
+      "export"
+    ],
+    "acceptance": "Draft includes editable headings",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F03",
+    "name": "press releases",
+    "route": "/create/publishing-house/press-releases",
+    "parent": "D06",
+    "inputs": "announcement, facts, contact",
+    "controls": [
+      "Draft",
+      "verify",
+      "export"
+    ],
+    "acceptance": "Unverified facts flagged",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F04",
+    "name": "newsletters",
+    "route": "/create/publishing-house/newsletters",
+    "parent": "D06",
+    "inputs": "subject, sections, audience",
+    "controls": [
+      "Compose",
+      "preview",
+      "export"
+    ],
+    "acceptance": "No email sent by export",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F05",
+    "name": "announcements",
+    "route": "/create/publishing-house/announcements",
+    "parent": "D06",
+    "inputs": "product, release facts",
+    "controls": [
+      "Draft",
+      "edit",
+      "approve"
+    ],
+    "acceptance": "Release details trace to approved facts",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F06",
+    "name": "research",
+    "route": "/create/publishing-house/research",
+    "parent": "D06",
+    "inputs": "question, authorized sources",
+    "controls": [
+      "Search",
+      "inspect",
+      "attach"
+    ],
+    "acceptance": "Source URL and retrieval date retained",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F07",
+    "name": "SEO",
+    "route": "/create/publishing-house/seo",
+    "parent": "D06",
+    "inputs": "article, target keyword",
+    "controls": [
+      "Review",
+      "edit metadata",
+      "save"
+    ],
+    "acceptance": "No ranking guarantees shown",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D06F08",
+    "name": "editorial review",
+    "route": "/create/publishing-house/editorial-review",
+    "parent": "D06",
+    "inputs": "draft, claims, citations",
+    "controls": [
+      "Review",
+      "resolve",
+      "approve"
+    ],
+    "acceptance": "Unresolved blocking flags visible",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "written drafts"
+  },
+  {
+    "id": "D07",
+    "route": "/growth/marketing-intelligence",
+    "parent": "TAB-GROWTH",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D07F01",
+    "name": "competitors",
+    "route": "/growth/marketing-intelligence/competitors",
+    "parent": "D07",
+    "inputs": "competitor names, sources",
+    "controls": [
+      "Research",
+      "compare",
+      "save"
+    ],
+    "acceptance": "Findings cite dated sources",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "research report"
+  },
+  {
+    "id": "D07F02",
+    "name": "audience",
+    "route": "/growth/marketing-intelligence/audience",
+    "parent": "D07",
+    "inputs": "audience hypotheses, evidence",
+    "controls": [
+      "Create",
+      "edit",
+      "label assumptions"
+    ],
+    "acceptance": "Hypotheses distinguished from measured facts",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "research report"
+  },
+  {
+    "id": "D07F03",
+    "name": "trends",
+    "route": "/growth/marketing-intelligence/trends",
+    "parent": "D07",
+    "inputs": "topic, date range, sources",
+    "controls": [
+      "Search",
+      "filter",
+      "save"
+    ],
+    "acceptance": "Trend dates and provenance shown",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "research report"
+  },
+  {
+    "id": "D07F04",
+    "name": "opportunities",
+    "route": "/growth/marketing-intelligence/opportunities",
+    "parent": "D07",
+    "inputs": "brand, findings",
+    "controls": [
+      "Generate",
+      "prioritize",
+      "save"
+    ],
+    "acceptance": "Opportunity links to evidence",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "research report"
+  },
+  {
+    "id": "D07F05",
+    "name": "keywords",
+    "route": "/growth/marketing-intelligence/keywords",
+    "parent": "D07",
+    "inputs": "subject, source",
+    "controls": [
+      "Research",
+      "filter",
+      "export"
+    ],
+    "acceptance": "No invented search volumes",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "research report"
+  },
+  {
+    "id": "D07F06",
+    "name": "recommendations",
+    "route": "/growth/marketing-intelligence/recommendations",
+    "parent": "D07",
+    "inputs": "findings, objective",
+    "controls": [
+      "Suggest",
+      "accept",
+      "dismiss"
+    ],
+    "acceptance": "Recommendation traceable to findings",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "research report"
+  },
+  {
+    "id": "D08",
+    "route": "/campaigns/campaign-director",
+    "parent": "TAB-CAMPAIGNS",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D08F01",
+    "name": "brief",
+    "route": "/campaigns/campaign-director/brief",
+    "parent": "D08",
+    "inputs": "brand, objective, dates",
+    "controls": [
+      "Create",
+      "save",
+      "validate"
+    ],
+    "acceptance": "Campaign linked to correct brand",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F02",
+    "name": "strategy",
+    "route": "/campaigns/campaign-director/strategy",
+    "parent": "D08",
+    "inputs": "brief, audience, channels",
+    "controls": [
+      "Generate",
+      "edit",
+      "approve"
+    ],
+    "acceptance": "Strategy version retained",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F03",
+    "name": "content packages",
+    "route": "/campaigns/campaign-director/content-packages",
+    "parent": "D08",
+    "inputs": "strategy, deliverables, budget",
+    "controls": [
+      "Select assets",
+      "estimate",
+      "queue"
+    ],
+    "acceptance": "Each deliverable has task and format",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F04",
+    "name": "queue",
+    "route": "/campaigns/campaign-director/queue",
+    "parent": "D08",
+    "inputs": "jobs, statuses",
+    "controls": [
+      "Inspect",
+      "cancel",
+      "retry"
+    ],
+    "acceptance": "Failed tasks do not erase completed tasks",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F05",
+    "name": "calendar",
+    "route": "/campaigns/campaign-director/calendar",
+    "parent": "D08",
+    "inputs": "dates, tasks, timezone",
+    "controls": [
+      "Schedule draft",
+      "move",
+      "filter"
+    ],
+    "acceptance": "Dates persist in selected timezone",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F06",
+    "name": "budget",
+    "route": "/campaigns/campaign-director/budget",
+    "parent": "D08",
+    "inputs": "limit, estimates, actual charges",
+    "controls": [
+      "Set cap",
+      "review",
+      "authorize"
+    ],
+    "acceptance": "Over-cap request blocked server-side",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F07",
+    "name": "approval",
+    "route": "/campaigns/campaign-director/approval",
+    "parent": "D08",
+    "inputs": "assets, review flags",
+    "controls": [
+      "Approve",
+      "reject",
+      "request changes"
+    ],
+    "acceptance": "Approval tied to exact asset version",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D08F08",
+    "name": "variations",
+    "route": "/campaigns/campaign-director/variations",
+    "parent": "D08",
+    "inputs": "campaign, variation axis",
+    "controls": [
+      "Duplicate",
+      "edit",
+      "compare"
+    ],
+    "acceptance": "Original campaign unchanged",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "campaign package"
+  },
+  {
+    "id": "D09",
+    "route": "/library/brand-vault",
+    "parent": "TAB-LIBRARY",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D09F01",
+    "name": "profiles",
+    "route": "/library/brand-vault/profiles",
+    "parent": "D09",
+    "inputs": "name, description, product type",
+    "controls": [
+      "Create",
+      "edit",
+      "archive"
+    ],
+    "acceptance": "Unique brand ID persists",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F02",
+    "name": "identity",
+    "route": "/library/brand-vault/identity",
+    "parent": "D09",
+    "inputs": "colors, typography, tone",
+    "controls": [
+      "Edit",
+      "preview",
+      "save"
+    ],
+    "acceptance": "Brand settings isolated per brand",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F03",
+    "name": "screenshots",
+    "route": "/library/brand-vault/screenshots",
+    "parent": "D09",
+    "inputs": "image files, labels",
+    "controls": [
+      "Upload",
+      "preview",
+      "remove"
+    ],
+    "acceptance": "Original retained and MIME validated",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F04",
+    "name": "recordings",
+    "route": "/library/brand-vault/recordings",
+    "parent": "D09",
+    "inputs": "video files, labels",
+    "controls": [
+      "Upload",
+      "preview",
+      "remove"
+    ],
+    "acceptance": "Playable recording retained",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F05",
+    "name": "logos and fonts",
+    "route": "/library/brand-vault/logos-and-fonts",
+    "parent": "D09",
+    "inputs": "logo files, font references, licenses",
+    "controls": [
+      "Upload",
+      "select",
+      "record rights"
+    ],
+    "acceptance": "Unlicensed asset flagged",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F06",
+    "name": "audiences",
+    "route": "/library/brand-vault/audiences",
+    "parent": "D09",
+    "inputs": "audience notes, evidence",
+    "controls": [
+      "Edit",
+      "save",
+      "label assumptions"
+    ],
+    "acceptance": "Profile stays linked to brand",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F07",
+    "name": "approved claims",
+    "route": "/library/brand-vault/approved-claims",
+    "parent": "D09",
+    "inputs": "claim, evidence, approval",
+    "controls": [
+      "Add",
+      "approve",
+      "revoke"
+    ],
+    "acceptance": "Revoked claim blocked in new approvals",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F08",
+    "name": "links",
+    "route": "/library/brand-vault/links",
+    "parent": "D09",
+    "inputs": "website, store URL",
+    "controls": [
+      "Validate",
+      "save",
+      "open"
+    ],
+    "acceptance": "Invalid schemes rejected",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D09F09",
+    "name": "preferences",
+    "route": "/library/brand-vault/preferences",
+    "parent": "D09",
+    "inputs": "style, default formats, budget",
+    "controls": [
+      "Edit",
+      "reset",
+      "save"
+    ],
+    "acceptance": "Defaults apply to new projects only",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "brand profile"
+  },
+  {
+    "id": "D10",
+    "route": "/campaigns/distribution-center",
+    "parent": "TAB-CAMPAIGNS",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D10F01",
+    "name": "export",
+    "route": "/campaigns/distribution-center/export",
+    "parent": "D10",
+    "inputs": "approved assets, destination",
+    "controls": [
+      "Select",
+      "package",
+      "download"
+    ],
+    "acceptance": "Manifest lists asset versions",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D10F02",
+    "name": "formats",
+    "route": "/campaigns/distribution-center/formats",
+    "parent": "D10",
+    "inputs": "platform, aspect, resolution",
+    "controls": [
+      "Choose",
+      "validate",
+      "convert"
+    ],
+    "acceptance": "Output matches selected format",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D10F03",
+    "name": "publishing queue",
+    "route": "/campaigns/distribution-center/publishing-queue",
+    "parent": "D10",
+    "inputs": "approved content, account",
+    "controls": [
+      "Queue draft",
+      "review",
+      "authorize"
+    ],
+    "acceptance": "Unavailable publishing integration offers manual export",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D10F04",
+    "name": "calendar",
+    "route": "/campaigns/distribution-center/calendar",
+    "parent": "D10",
+    "inputs": "drafts, timezone",
+    "controls": [
+      "Assign date",
+      "move",
+      "remove"
+    ],
+    "acceptance": "Scheduling does not imply publishing",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D10F05",
+    "name": "connections",
+    "route": "/campaigns/distribution-center/connections",
+    "parent": "D10",
+    "inputs": "provider, account, permissions",
+    "controls": [
+      "Connect",
+      "inspect scopes",
+      "revoke"
+    ],
+    "acceptance": "Tokens never exposed to client",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D10F06",
+    "name": "history",
+    "route": "/campaigns/distribution-center/history",
+    "parent": "D10",
+    "inputs": "export or post records",
+    "controls": [
+      "Filter",
+      "inspect",
+      "download receipt"
+    ],
+    "acceptance": "Actual status distinguished from draft",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D10F07",
+    "name": "disclosures",
+    "route": "/campaigns/distribution-center/disclosures",
+    "parent": "D10",
+    "inputs": "affiliate, AI, sponsorship flags",
+    "controls": [
+      "Edit",
+      "review",
+      "approve"
+    ],
+    "acceptance": "Required disclosures travel with export",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "export packages or authorized posts"
+  },
+  {
+    "id": "D11",
+    "route": "/growth/performance-center",
+    "parent": "TAB-GROWTH",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D11F01",
+    "name": "analytics",
+    "route": "/growth/performance-center/analytics",
+    "parent": "D11",
+    "inputs": "date range, authorized metrics",
+    "controls": [
+      "Filter",
+      "refresh",
+      "export"
+    ],
+    "acceptance": "Missing metrics shown as unavailable",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "reports"
+  },
+  {
+    "id": "D11F02",
+    "name": "content performance",
+    "route": "/growth/performance-center/content-performance",
+    "parent": "D11",
+    "inputs": "asset, views, clicks",
+    "controls": [
+      "Compare",
+      "filter",
+      "inspect"
+    ],
+    "acceptance": "Metric definitions and source visible",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "reports"
+  },
+  {
+    "id": "D11F03",
+    "name": "conversions",
+    "route": "/growth/performance-center/conversions",
+    "parent": "D11",
+    "inputs": "conversion event, attribution window",
+    "controls": [
+      "Import",
+      "filter",
+      "calculate"
+    ],
+    "acceptance": "No division by zero or invented attribution",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "reports"
+  },
+  {
+    "id": "D11F04",
+    "name": "comparisons",
+    "route": "/growth/performance-center/comparisons",
+    "parent": "D11",
+    "inputs": "variants, comparable metrics",
+    "controls": [
+      "Compare",
+      "inspect sample size"
+    ],
+    "acceptance": "No causal winner claimed from insufficient data",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "reports"
+  },
+  {
+    "id": "D11F05",
+    "name": "cost analysis",
+    "route": "/growth/performance-center/cost-analysis",
+    "parent": "D11",
+    "inputs": "charges, campaign, currency",
+    "controls": [
+      "Filter",
+      "total",
+      "export"
+    ],
+    "acceptance": "Actual charges separated from estimates",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "reports"
+  },
+  {
+    "id": "D11F06",
+    "name": "recommendations",
+    "route": "/growth/performance-center/recommendations",
+    "parent": "D11",
+    "inputs": "metrics, goals",
+    "controls": [
+      "Suggest",
+      "inspect evidence",
+      "dismiss"
+    ],
+    "acceptance": "Recommendation links to metric evidence",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "reports"
+  },
+  {
+    "id": "D12",
+    "route": "/library/media-archive",
+    "parent": "TAB-LIBRARY",
+    "controls": [
+      "Open feature",
+      "Resume project",
+      "Back"
+    ],
+    "acceptance": "All registered features reachable; unavailable integrations labeled."
+  },
+  {
+    "id": "D12F01",
+    "name": "images",
+    "route": "/library/media-archive/images",
+    "parent": "D12",
+    "inputs": "image assets, filters",
+    "controls": [
+      "Search",
+      "preview",
+      "reuse"
+    ],
+    "acceptance": "Selected image opens in target project",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F02",
+    "name": "videos",
+    "route": "/library/media-archive/videos",
+    "parent": "D12",
+    "inputs": "video assets, filters",
+    "controls": [
+      "Search",
+      "play",
+      "reuse"
+    ],
+    "acceptance": "Playable asset version selected",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F03",
+    "name": "audio",
+    "route": "/library/media-archive/audio",
+    "parent": "D12",
+    "inputs": "audio assets, filters",
+    "controls": [
+      "Search",
+      "audition",
+      "reuse"
+    ],
+    "acceptance": "Audio preview and license visible",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F04",
+    "name": "articles",
+    "route": "/library/media-archive/articles",
+    "parent": "D12",
+    "inputs": "documents, filters",
+    "controls": [
+      "Search",
+      "read",
+      "duplicate"
+    ],
+    "acceptance": "Duplicate retains source link",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F05",
+    "name": "ads",
+    "route": "/library/media-archive/ads",
+    "parent": "D12",
+    "inputs": "ad assets, filters",
+    "controls": [
+      "Search",
+      "preview",
+      "reuse"
+    ],
+    "acceptance": "Correct format and version selected",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F06",
+    "name": "campaign files",
+    "route": "/library/media-archive/campaign-files",
+    "parent": "D12",
+    "inputs": "campaign records, filters",
+    "controls": [
+      "Search",
+      "open",
+      "export"
+    ],
+    "acceptance": "Campaign manifest resolves assets",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F07",
+    "name": "templates",
+    "route": "/library/media-archive/templates",
+    "parent": "D12",
+    "inputs": "template, category",
+    "controls": [
+      "Preview",
+      "instantiate",
+      "edit"
+    ],
+    "acceptance": "Template unchanged after instantiation",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F08",
+    "name": "favorites",
+    "route": "/library/media-archive/favorites",
+    "parent": "D12",
+    "inputs": "asset IDs",
+    "controls": [
+      "Favorite",
+      "unfavorite",
+      "filter"
+    ],
+    "acceptance": "Favorites persist across reload",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F09",
+    "name": "versions",
+    "route": "/library/media-archive/versions",
+    "parent": "D12",
+    "inputs": "asset, revision",
+    "controls": [
+      "Compare",
+      "restore",
+      "duplicate"
+    ],
+    "acceptance": "Restore creates new revision without deleting history",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "D12F10",
+    "name": "trash",
+    "route": "/library/media-archive/trash",
+    "parent": "D12",
+    "inputs": "trashed items, retention",
+    "controls": [
+      "Restore",
+      "confirm permanent delete"
+    ],
+    "acceptance": "Referenced assets protected from destructive deletion",
+    "context": "brandId/projectId or explicit selection",
+    "states": "shared state contract",
+    "output": "retrieved assets"
+  },
+  {
+    "id": "GLOBAL-search",
+    "route": "/search",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Query",
+      "filter",
+      "open result"
+    ],
+    "acceptance": "Results resolve to authorized existing objects"
+  },
+  {
+    "id": "GLOBAL-notifications",
+    "route": "/notifications",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Read",
+      "dismiss",
+      "open job"
+    ],
+    "acceptance": "Job link opens correct project"
+  },
+  {
+    "id": "GLOBAL-project-switcher",
+    "route": "/project-switcher",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Select",
+      "create",
+      "cancel"
+    ],
+    "acceptance": "Unsaved changes preserved"
+  },
+  {
+    "id": "GLOBAL-settings",
+    "route": "/settings",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Provider",
+      "budget",
+      "storage",
+      "privacy",
+      "accessibility"
+    ],
+    "acceptance": "Settings persist and secrets stay server-side"
+  },
+  {
+    "id": "GLOBAL-help",
+    "route": "/help",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Open guide",
+      "report issue"
+    ],
+    "acceptance": "No secret included in diagnostics"
+  },
+  {
+    "id": "GLOBAL-onboarding",
+    "route": "/onboarding",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Create brand",
+      "skip",
+      "resume"
+    ],
+    "acceptance": "Skipping leaves usable empty home"
+  },
+  {
+    "id": "GLOBAL-job-detail",
+    "route": "/job-detail",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Inspect",
+      "cancel",
+      "retry"
+    ],
+    "acceptance": "Job status reflects backend"
+  },
+  {
+    "id": "GLOBAL-asset-detail",
+    "route": "/asset-detail",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Preview",
+      "reuse",
+      "version",
+      "trash"
+    ],
+    "acceptance": "Correct asset version opens"
+  },
+  {
+    "id": "GLOBAL-approval-dialog",
+    "route": "/approval-dialog",
+    "parent": "TAB-HOME",
+    "controls": [
+      "Review",
+      "confirm",
+      "cancel"
+    ],
+    "acceptance": "No side effect before explicit confirmation"
+  }
+]

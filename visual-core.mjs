@@ -1,0 +1,8 @@
+import {validLayers} from './stage-a06-core.mjs';
+import {validCaptions} from './stage-a05-core.mjs';
+export const modes=['storyboard','mask','mockup','carousel','social','pins','document'];
+export function fresh(){return {cards:[{title:'',body:'',image:'',seconds:5}],index:0,original:'',masked:'',html:'',format:'portrait'}}
+export function valid(p){return !!p&&Array.isArray(p.cards)&&p.cards.length>0&&p.cards.length<=30&&p.cards.every(c=>(!c.layers||validLayers(c.layers))&&(c.mediaId===undefined||typeof c.mediaId==='string'&&c.mediaId.length<=100)&&typeof c.title==='string'&&c.title.length<=500&&typeof c.body==='string'&&c.body.length<=10000&&img(c.image)&&Number.isFinite(c.seconds)&&c.seconds>=.1&&c.seconds<=60&&(!c.captions||validCaptions(c.captions,c.seconds))&&['overlayX','overlayY'].every(k=>c[k]===undefined||Number.isFinite(c[k])&&c[k]>=0&&c[k]<=1)&&['overlay','board','destination','keywords'].every(k=>c[k]===undefined||typeof c[k]==='string'&&c[k].length<=2000))&&Number.isInteger(p.index)&&p.index>=0&&p.index<p.cards.length&&[p.originalMediaId,p.videoMediaId].every(v=>v===undefined||typeof v==='string'&&v.length<=100)&&img(p.original)&&img(p.masked)&&typeof p.html==='string'&&p.html.length<=200000&&['portrait','square','landscape'].includes(p.format)}
+function img(s){return typeof s==='string'&&s.length<=12000000&&(!s||/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s))}
+export function cover(w,h,W,H){const s=Math.max(W/w,H/h);return [(W-w*s)/2,(H-h*s)/2,w*s,h*s]}
+export function scenes(cards){let start=0;return cards.map(c=>{const s={...c,start};start+=c.seconds;return s})}

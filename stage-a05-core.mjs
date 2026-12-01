@@ -1,0 +1,5 @@
+export function captions(text,seconds){const lines=text.split(/\n/).map(s=>s.trim()).filter(Boolean);if(lines.length>100||!Number.isFinite(seconds)||seconds<=0||lines.some(s=>s.length>500))throw Error('Invalid captions');return lines.map((text,i)=>({text,start:i*seconds/lines.length,end:(i+1)*seconds/lines.length}))}
+export function validCaptions(a,seconds){return Array.isArray(a)&&a.length<=100&&a.every((c,i)=>c&&typeof c.text==='string'&&c.text.length<=500&&Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end>c.start&&c.end<=seconds&&(!i||a[i-1].end<=c.start))}
+export function layerPosition(x,y){return {x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))}}
+export function newTemplate(old,value){if(old!==undefined)throw Error('Template already exists; choose a new name');return value}
+export function compareRevision(old,expected,value){if((old?.revision||0)!==expected)throw Error('Newer saved revision exists; recover or export backup');return {revision:expected+1,value}}

@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {safeMediaType,validDate} from './release-core.mjs';import fs from 'node:fs';
+for(const t of ['image/png','video/mp4','audio/mpeg'])assert(safeMediaType(t));for(const t of ['image/svg+xml','text/html','image/','application/javascript'])assert(!safeMediaType(t));assert(validDate('2024-02-29'));assert(!validDate('2025-02-29'));assert(!validDate('2026-13-01'));assert(!fs.readFileSync('paid-producer.html','utf8').includes('src="producer.js"'));console.log('11 release assertions passed');

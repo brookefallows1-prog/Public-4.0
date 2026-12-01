@@ -1,0 +1,32 @@
+advanced-test.mjs
+Advanced validation, variations, recovery and storage conflict checks passed
+audit-test.mjs
+6 audit assertions passed
+business-integrated-test.mjs
+10 business integration assertions passed
+completion-test.mjs
+Completion core: 8 assertions passed
+creative-test.mjs
+Creative core assertions passed
+integration-test.mjs
+6 integration logic assertions passed
+pro-test.mjs
+Timeline math, trim validation, motion interpolation and fade checks passed
+release-test.mjs
+11 release assertions passed
+specialized-test.mjs
+55 route schemas and storage/order/text assertions passed
+stage-a-test.mjs
+Stage A core checks passed
+stage-a05-test.mjs
+9 assertions passed
+stage-a06-test.mjs
+12 feature-specific assertions passed
+stage-a08-test.mjs
+3 validation assertions and 7 diagnostic mode registration checks passed
+visual-test.mjs
+5 visual assertions passed
+regression.mjs
+127 route render/parent/child checks passed in simulated DOM
+storage-regression.mjs
+PASS: 127 unique routes, parent integrity and acyclic hierarchy; simulated storage creation, reload, notes, budget, failed writes, stale tab, invalid budget, corrupt data protection.

@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {validProject,editClip} from './completion-core.mjs';
+const c={id:'a',name:'a',track:'video',start:0,in:0,out:5,x:0,y:0,x2:0,y2:0,scale:1,scale2:1,fade:0,gain:1,pan:0};const p=clips=>({format:'1280,720',clips});assert(!validProject(p([null])));assert(!validProject(p([{...c,dissolve:-1}])));assert(!validProject(p([{...c,dissolve:Infinity}])));assert(!validProject(p([c,c])));assert(validProject(p([c])));assert.equal(editClip(c,'move',2).start,2);console.log('6 audit assertions passed');

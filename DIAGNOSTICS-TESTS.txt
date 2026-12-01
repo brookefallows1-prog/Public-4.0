@@ -1,0 +1,1 @@
+Syntax checked with Node. Chromium screenshot attempt timed out; no live test results. Diagnostics uses isolated synthetic storage and media, not full editor integration. Fixed selection fallback, project operation locking, and late blocked timeline open. Microphone requires permission. Video sample checks decode, not audible playback.

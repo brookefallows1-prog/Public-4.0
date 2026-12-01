@@ -1,0 +1,1 @@
+Syntax checks passed for editor.js and editor-upgrade.js. Browser interaction, recording, IndexedDB persistence and video export not verified. Timeline is a single local draft. Automatic assembly uses deterministic scene timing, not AI. Existing source files outside editor unchanged.

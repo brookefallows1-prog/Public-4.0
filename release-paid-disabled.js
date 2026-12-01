@@ -1,0 +1,1 @@
+const f=document.querySelector('form');f.addEventListener('submit',e=>e.preventDefault());f.querySelectorAll('input,select,textarea,button').forEach(e=>e.disabled=true);document.querySelector('#status').textContent='Paid generation is disabled in this release. Use the AI Companion instead.';
